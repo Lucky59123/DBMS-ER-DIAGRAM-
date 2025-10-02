@@ -1,0 +1,26 @@
+@startuml
+entity Student {
+  *student_id : int <<PK>>
+  --
+  name : string
+  email : string
+}
+
+entity Course {
+  *course_id : int <<PK>>
+  --
+  course_name : string
+  department : string
+}
+
+entity Enrollment {
+  *enrollment_id : int <<PK>>
+  --
+  student_id : int
+  course_id : int
+  grade : string
+}
+
+Student ||--o{ Enrollment : enrolls
+Course  ||--o{ Enrollment : includes
+@enduml
